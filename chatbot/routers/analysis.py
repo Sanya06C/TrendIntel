@@ -54,7 +54,18 @@ async def analyze_brand(brand_id: str):
         "health_score": max(0, min(100, health_score)),
         "lifecycle_stage": "Decline" if decline_prob > 0.6 else "Plateau",
         "explainable_insights": ai_result["explanation"],
-        "executive_summary": "Trend ranking analysis ready."
+        "executive_summary": "Trend ranking analysis ready.",
+        "decline_drivers": {
+            "engagement": "High Decay" if random.random() > 0.5 else "Stable",
+            "sentiment": "Negative Shift" if random.random() > 0.5 else "Neutral",
+            "influencer": "Disengaging" if random.random() > 0.5 else "Active",
+            "saturation": "Saturated" if random.random() > 0.5 else "Growing"
+        },
+        "graph_data": {
+            "engagement_trend": [random.random() for _ in range(10)],
+            "sentiment_trend": [random.uniform(-1, 1) for _ in range(10)],
+            "influencer_trend": [random.random() for _ in range(10)]
+        }
     }
 
 @router.post("/forecast/run")
